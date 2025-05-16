@@ -1,24 +1,40 @@
+import { useNavigate } from "react-router";
+
+import { useUser, useUserDispatch } from "@/contexts/UserContext";
+import { signout } from "@/api/auth";
+import { DEFAULT_ERR_MSG } from "@/config";
+
 import styles from "./User.module.css";
 
-interface User {
-  name: string;
-  email: string;
-  password: string;
-  avatar: string;
-}
-
-const FAKE_USER: User = {
-  name: "Jack",
-  email: "jack@example.com",
-  password: "qwerty",
-  avatar: "https://i.pravatar.cc/100?u=zz",
-};
-
 export default function User() {
-  const user: User = FAKE_USER;
+  /* Global State */
+  const state = useUser();
+  const dispatch = useUserDispatch();
+  const navigate = useNavigate();
+
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+  const user = state.user!;
 
   function handleLogoutButtonClick() {
-    return;
+    async function signoutUser() {
+      try {
+        dispatch({ type: "user/signout_started" });
+        await signout();
+        dispatch({ type: "user/signout_finished" });
+        void navigate("/", { replace: true });
+      } catch (err) {
+        if (err instanceof Error) {
+          dispatch({ type: "user/signout_failed", payload: err });
+        } else {
+          dispatch({
+            type: "user/signout_failed",
+            payload: new Error(DEFAULT_ERR_MSG),
+          });
+        }
+      }
+    }
+
+    void signoutUser();
   }
 
   return (

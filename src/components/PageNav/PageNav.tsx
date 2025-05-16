@@ -3,13 +3,36 @@ import { NavLink } from "react-router";
 import Logo from "@/components/Logo";
 import Button from "@/components/Button";
 
+import { useUser, useUserDispatch } from "@/contexts/UserContext";
+import { DEFAULT_ERR_MSG } from "@/config";
+import { signout } from "@/api/auth";
+
 import styles from "./PageNav.module.css";
 
 export default function PageNav() {
-  const user: Record<string, unknown> | null = null;
+  /* Global State */
+  const { user } = useUser();
+  const dispatch = useUserDispatch();
 
   function handleLogoutButtonClick() {
-    return;
+    async function signoutUser() {
+      try {
+        dispatch({ type: "user/signout_started" });
+        await signout();
+        dispatch({ type: "user/signout_finished" });
+      } catch (err) {
+        if (err instanceof Error) {
+          dispatch({ type: "user/signout_failed", payload: err });
+        } else {
+          dispatch({
+            type: "user/signout_failed",
+            payload: new Error(DEFAULT_ERR_MSG),
+          });
+        }
+      }
+    }
+
+    void signoutUser();
   }
 
   return (

@@ -1,10 +1,13 @@
 import { Link } from "react-router";
 
 import PageNav from "@/components/PageNav";
+import { useUser } from "@/contexts/UserContext";
+
 import styles from "./HomePage.module.css";
 
 export default function HomePage() {
-  const user: Record<string, unknown> | null = null;
+  /* Global State */
+  const { user } = useUser();
 
   return (
     <main className={styles.homepage}>

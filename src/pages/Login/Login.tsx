@@ -1,28 +1,61 @@
+import { useState } from "react";
+import { useNavigate } from "react-router";
+
 import PageNav from "@/components/PageNav";
 import Label from "@/components/Label";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
+
+import { useUser, useUserDispatch } from "@/contexts/UserContext";
+import { signin } from "@/api/auth";
+import { DEFAULT_ERR_MSG } from "@/config";
+
 import styles from "./Login.module.css";
 
 export default function Login() {
-  // PRE-FILL FOR DEV PURPOSES
-  const email = "jack@example.com";
-  const password = "qwerty";
+  /* Global State */
+  const { status, error } = useUser();
+  const dispatch = useUserDispatch();
+  const navigate = useNavigate();
 
-  const isSubmitting = false;
-  const error: Error | null = null;
+  const isSubmitting = status === "pending";
+
+  /* Local State (PRE-FILL FOR DEV PURPOSES) */
+  const [email, setEmail] = useState("jack@example.com");
+  const [password, setPassword] = useState("qwerty");
 
   function handleEmailInputChange(e: React.ChangeEvent<HTMLInputElement>) {
-    return;
+    setEmail(e.target.value);
   }
 
   function handlePasswordInputChange(e: React.ChangeEvent<HTMLInputElement>) {
-    return;
+    setPassword(e.target.value);
   }
 
   function handleFormSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    return;
+
+    async function signinUser() {
+      try {
+        dispatch({ type: "user/signin_started" });
+        const user = await signin(email, password);
+        dispatch({ type: "user/signin_finished", payload: user });
+        void navigate("/app/cities", { replace: true });
+      } catch (err) {
+        if (err instanceof Error) {
+          dispatch({ type: "user/signin_failed", payload: err });
+        } else {
+          dispatch({
+            type: "user/signin_failed",
+            payload: new Error(DEFAULT_ERR_MSG),
+          });
+        }
+      }
+    }
+
+    if (email && password) {
+      void signinUser();
+    }
   }
 
   return (

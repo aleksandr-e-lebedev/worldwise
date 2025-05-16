@@ -1,5 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 
+import { UserProvider } from "./contexts/UserContext";
+
 import HomePage from "./pages/HomePage";
 import Pricing from "./pages/Pricing";
 import Product from "./pages/Product";
@@ -63,5 +65,9 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <UserProvider>
+      <RouterProvider router={router} />
+    </UserProvider>
+  );
 }
