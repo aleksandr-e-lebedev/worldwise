@@ -1,7 +1,8 @@
 import type { CityData } from "@/types";
 
-export const tempCities: CityData[] = [
+export const cities: CityData[] = [
   {
+    id: "1",
     name: "Lisbon",
     country: "Portugal",
     emoji: "🇵🇹",
@@ -11,9 +12,9 @@ export const tempCities: CityData[] = [
       lat: 38.727881642324164,
       lng: -9.140900099907554,
     },
-    id: "73930385",
   },
   {
+    id: "2",
     name: "Madrid",
     country: "Spain",
     emoji: "🇪🇸",
@@ -23,9 +24,9 @@ export const tempCities: CityData[] = [
       lat: 40.46635901755316,
       lng: -3.7133789062500004,
     },
-    id: "17806751",
   },
   {
+    id: "3",
     name: "Berlin",
     country: "Germany",
     emoji: "🇩🇪",
@@ -35,6 +36,5 @@ export const tempCities: CityData[] = [
       lat: 52.53586782505711,
       lng: 13.376933665713324,
     },
-    id: "98443197",
   },
 ];

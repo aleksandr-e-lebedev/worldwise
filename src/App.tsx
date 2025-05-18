@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 
 import { UserProvider } from "./contexts/UserContext";
+import { CitiesProvider } from "./contexts/CitiesContext";
 
 import HomePage from "./pages/HomePage";
 import Pricing from "./pages/Pricing";
@@ -67,7 +68,9 @@ const router = createBrowserRouter([
 export default function App() {
   return (
     <UserProvider>
-      <RouterProvider router={router} />
+      <CitiesProvider>
+        <RouterProvider router={router} />
+      </CitiesProvider>
     </UserProvider>
   );
 }

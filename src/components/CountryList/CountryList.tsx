@@ -1,5 +1,4 @@
-import type { CityData } from "@/types";
-import { tempCities } from "@/data/tempCities";
+import { useCities } from "@/contexts/CitiesContext";
 import styles from "./CountryList.module.css";
 
 interface CountryItemProps {
@@ -25,7 +24,7 @@ interface Country {
 type CountriesMapType = Record<string, Country>;
 
 export default function CountryList() {
-  const cities: CityData[] = tempCities;
+  const { cities } = useCities();
 
   const countriesMap = cities.reduce<CountriesMapType>((acc, city) => {
     const { country, emoji, id } = city;

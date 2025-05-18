@@ -1,8 +1,9 @@
 import { createServer, Response } from "miragejs";
 
-import type { User, UserAttributes } from "@/types";
+import type { User, UserAttributes, CityData } from "@/types";
 import { INVALID_EMAIL_OR_PASSWORD_MSG } from "@/config";
 import { user } from "@/data/user";
+import { cities } from "@/data/cities";
 
 function makeSuccessAuthResponse(user: User) {
   const { id, name, email, avatar } = user;
@@ -24,7 +25,7 @@ function makeFailedAuthResponse() {
 function makeServer() {
   createServer({
     seeds(server) {
-      server.db.loadData({ users: [user] });
+      server.db.loadData({ users: [user], cities });
     },
 
     routes() {
@@ -41,6 +42,14 @@ function makeServer() {
       });
 
       this.post("/api/signout", () => null);
+
+      this.get("/api/cities", (schema) => {
+        return {
+          status: "success",
+          results: (schema.db.cities as CityData[]).length,
+          data: { cities: schema.db.cities as CityData[] },
+        };
+      });
     },
   });
 }

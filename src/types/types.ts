@@ -6,16 +6,22 @@ export interface Position {
 }
 
 export interface CityData {
+  id: string;
   name: string;
   country: string;
   emoji: string;
   date: string;
   notes: string;
   position: Position;
-  id: string;
 }
 
-export type ServerData = CityData[];
+export interface GetCitiesSuccessResponse {
+  status: "success";
+  results: number;
+  data: {
+    cities: CityData[];
+  };
+}
 
 /* Authentication */
 

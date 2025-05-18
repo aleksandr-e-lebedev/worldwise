@@ -1,7 +1,13 @@
+import { useEffect } from "react";
 import { Link } from "react-router";
 
+import Spinner from "@/components/Spinner";
+import Message from "@/components/Message";
+
 import type { CityData } from "@/types";
-import { tempCities } from "@/data/tempCities";
+import { useCities, useCitiesDispatch } from "@/contexts/CitiesContext";
+import { getCities } from "@/api/cities";
+import { DEFAULT_ERR_MSG, EMPTY_CITIES_MSG } from "@/config";
 
 import styles from "./CityList.module.css";
 
@@ -13,19 +19,6 @@ function formatDate(date: Date) {
   }).format(date);
 }
 
-const TEMP_SELECTED_CITY: CityData = {
-  name: "Lisbon",
-  country: "Portugal",
-  emoji: "🇵🇹",
-  date: "2027-10-31T15:59:59.138Z",
-  notes: "My favorite city so far!",
-  position: {
-    lat: 38.727881642324164,
-    lng: -9.140900099907554,
-  },
-  id: "73930385",
-};
-
 interface CityItemProps {
   city: CityData;
 }
@@ -34,8 +27,7 @@ function CityItem({ city }: CityItemProps) {
   const { name, emoji, date, position, id } = city;
   const { lat, lng } = position;
 
-  const selectedCity: CityData | null = TEMP_SELECTED_CITY;
-
+  const selectedCity: CityData | null = null;
   const cityIsSelectedCity = id === selectedCity?.id;
 
   function handleDeleteButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
@@ -71,7 +63,48 @@ function CityItem({ city }: CityItemProps) {
 }
 
 export default function CityList() {
-  const cities: CityData[] = tempCities;
+  // Global State
+  const { status, cities, error } = useCities();
+  const dispatch = useCitiesDispatch();
+
+  // Derived Global State for readability
+  const isLoading = status === "pending";
+
+  // Fetching cities from the server
+  useEffect(() => {
+    async function fetchCitites() {
+      try {
+        dispatch({ type: "cities/fetching_started" });
+        const data = await getCities();
+        dispatch({ type: "cities/fetched", payload: data });
+      } catch (err) {
+        if (err instanceof Error) {
+          dispatch({ type: "cities/fetching_failed", payload: err });
+        } else {
+          dispatch({
+            type: "cities/fetching_failed",
+            payload: new Error(DEFAULT_ERR_MSG),
+          });
+        }
+      }
+    }
+
+    if (cities.length === 0) {
+      void fetchCitites();
+    }
+  }, [dispatch, cities.length]);
+
+  if (isLoading) {
+    return <Spinner />;
+  }
+
+  if (error) {
+    return <Message message={DEFAULT_ERR_MSG} />;
+  }
+
+  if (!cities.length) {
+    return <Message message={EMPTY_CITIES_MSG} />;
+  }
 
   return (
     <ul className={styles.cityList}>

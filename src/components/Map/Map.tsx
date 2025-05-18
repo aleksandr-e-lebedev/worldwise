@@ -9,8 +9,8 @@ import {
 } from "react-leaflet";
 
 import Button from "@/components/Button";
-import type { Position, CityData } from "@/types";
-import { tempCities } from "@/data/tempCities";
+import type { Position } from "@/types";
+import { useCities } from "@/contexts/CitiesContext";
 
 import styles from "./Map.module.css";
 
@@ -62,7 +62,8 @@ export default function Map() {
     },
   };
 
-  const cities: CityData[] = tempCities;
+  // Global State
+  const { cities } = useCities();
 
   return (
     <div className={styles.mapWrapper}>
