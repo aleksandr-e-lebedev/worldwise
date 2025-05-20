@@ -1,3 +1,6 @@
+export const BIG_DATA_CLOUD_BASE_URL = "https://api.bigdatacloud.net";
+export const REVERSE_GEOCODE_URL = `${BIG_DATA_CLOUD_BASE_URL}/data/reverse-geocode-client`;
+
 export const EMPTY_CITIES_MSG =
   "Add your first city by clicking on a city on the map";
 

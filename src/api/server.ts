@@ -1,7 +1,10 @@
 import { createServer, Response } from "miragejs";
 
 import type { User, UserAttributes, CityData } from "@/types";
-import { INVALID_EMAIL_OR_PASSWORD_MSG } from "@/config";
+import {
+  INVALID_EMAIL_OR_PASSWORD_MSG,
+  BIG_DATA_CLOUD_BASE_URL,
+} from "@/config";
 import { user } from "@/data/user";
 import { cities } from "@/data/cities";
 
@@ -50,6 +53,15 @@ function makeServer() {
           data: { cities: schema.db.cities as CityData[] },
         };
       });
+
+      this.post("/api/cities", (schema, request) => {
+        const data = JSON.parse(request.requestBody) as Omit<CityData, "id">;
+        const city = schema.db.cities.insert(data) as CityData;
+        return { status: "success", data: { city } };
+      });
+
+      // API requests to an external domain
+      this.passthrough(`${BIG_DATA_CLOUD_BASE_URL}/*`);
     },
   });
 }

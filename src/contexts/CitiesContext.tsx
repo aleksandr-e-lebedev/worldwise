@@ -14,11 +14,15 @@ interface CitiesState {
 type CitiesAction =
   | { type: "cities/fetching_started" }
   | { type: "cities/fetched"; payload: CityData[] }
-  | { type: "cities/fetching_failed"; payload: Error };
+  | { type: "cities/fetching_failed"; payload: Error }
+  | { type: "city/posting_started" }
+  | { type: "city/posted" }
+  | { type: "city/posting_failed"; payload: Error };
 
 function citiesReducer(state: CitiesState, action: CitiesAction): CitiesState {
   switch (action.type) {
-    case "cities/fetching_started": {
+    case "cities/fetching_started":
+    case "city/posting_started": {
       return {
         ...state,
         status: "pending",
@@ -32,7 +36,14 @@ function citiesReducer(state: CitiesState, action: CitiesAction): CitiesState {
         cities: action.payload,
       };
     }
-    case "cities/fetching_failed": {
+    case "city/posted": {
+      return {
+        ...state,
+        status: "success",
+      };
+    }
+    case "cities/fetching_failed":
+    case "city/posting_failed": {
       return {
         ...state,
         status: "failed",
