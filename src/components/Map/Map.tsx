@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import {
   MapContainer,
@@ -11,15 +12,9 @@ import {
 import Button from "@/components/Button";
 import type { Position } from "@/types";
 import { useCities } from "@/contexts/CitiesContext";
+import { useGeolocation } from "@/hooks";
 
 import styles from "./Map.module.css";
-
-interface Geolocation {
-  isLoading: boolean;
-  position: Position | null;
-  error: Error | null;
-  getPosition: () => void;
-}
 
 interface ChangeCenterProps {
   position: Position;
@@ -50,20 +45,21 @@ const defaultMapPosition: Position = {
 };
 
 export default function Map() {
-  const mapPosition = defaultMapPosition;
-
-  // External Systems
-  const geolocation: Geolocation = {
-    isLoading: false,
-    position: null,
-    error: null,
-    getPosition: () => {
-      return;
-    },
-  };
-
   // Global State
   const { cities } = useCities();
+
+  // External Systems
+  const geolocation = useGeolocation();
+
+  // Local State
+  const [mapPosition, setMapPosition] = useState(defaultMapPosition);
+
+  // Sync Geolocation with Local State
+  useEffect(() => {
+    if (geolocation.position) {
+      setMapPosition(geolocation.position);
+    }
+  }, [geolocation.position]);
 
   return (
     <div className={styles.mapWrapper}>
