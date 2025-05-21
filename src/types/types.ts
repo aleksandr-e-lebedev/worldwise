@@ -30,6 +30,18 @@ export interface PostCitySuccessResponse {
   };
 }
 
+export interface GetCitySuccessResponse {
+  status: "success";
+  data: {
+    city: CityData;
+  };
+}
+
+export interface GetCityFailedResponse {
+  status: "failed";
+  message: string;
+}
+
 /* Authentication */
 
 export interface User {

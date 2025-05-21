@@ -1,7 +1,14 @@
-import { useNavigate } from "react-router";
+import { useEffect } from "react";
+import { useParams, useNavigate } from "react-router";
 
+import Spinner from "@/components/Spinner";
+import Message from "@/components/Message";
 import Button from "@/components/Button";
-import type { CityData } from "@/types";
+
+import { useCities, useCitiesDispatch } from "@/contexts/CitiesContext";
+import { getCity } from "@/api/cities";
+import { DEFAULT_ERR_MSG } from "@/config";
+
 import styles from "./City.module.css";
 
 function formatDate(date: Date) {
@@ -13,23 +20,52 @@ function formatDate(date: Date) {
   }).format(new Date(date));
 }
 
-const TEMP_SELECTED_CITY: CityData = {
-  name: "Lisbon",
-  country: "Portugal",
-  emoji: "🇵🇹",
-  date: "2027-10-31T15:59:59.138Z",
-  notes: "My favorite city so far!",
-  position: {
-    lat: 38.727881642324164,
-    lng: -9.140900099907554,
-  },
-  id: "73930385",
-};
-
 export default function City() {
+  // Global State
+  const { status, selectedCity, error } = useCities();
+  const dispatch = useCitiesDispatch();
+
+  // Navigation State and Manipulations
+  const { cityId } = useParams();
   const navigate = useNavigate();
 
-  const selectedCity: CityData = TEMP_SELECTED_CITY;
+  // Derived Global State (for readability)
+  const isLoading = status === "pending";
+  const isFailed = status === "failed";
+
+  // Fetching City by ID from the Server
+  useEffect(() => {
+    async function fetchCity(id: string) {
+      try {
+        dispatch({ type: "city/fetching_started" });
+        const data = await getCity(id);
+        dispatch({ type: "city/fetched", payload: data });
+      } catch (err) {
+        if (err instanceof Error) {
+          dispatch({ type: "city/fetching_failed", payload: err });
+        } else {
+          dispatch({
+            type: "city/fetching_failed",
+            payload: new Error(DEFAULT_ERR_MSG),
+          });
+        }
+      }
+    }
+
+    if ((!selectedCity || selectedCity.id !== cityId) && cityId) {
+      void fetchCity(cityId);
+    }
+  }, [dispatch, cityId, selectedCity]);
+
+  if (isLoading) {
+    return <Spinner />;
+  }
+
+  if (isFailed || !selectedCity) {
+    // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
+    return <Message message={error?.message || DEFAULT_ERR_MSG} />;
+  }
+
   const { name, emoji, date, notes } = selectedCity;
 
   return (

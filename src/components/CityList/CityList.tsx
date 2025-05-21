@@ -27,7 +27,9 @@ function CityItem({ city }: CityItemProps) {
   const { name, emoji, date, position, id } = city;
   const { lat, lng } = position;
 
-  const selectedCity: CityData | null = null;
+  // Global State
+  const { selectedCity } = useCities();
+
   const cityIsSelectedCity = id === selectedCity?.id;
 
   function handleDeleteButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
@@ -67,10 +69,10 @@ export default function CityList() {
   const { status, cities, error } = useCities();
   const dispatch = useCitiesDispatch();
 
-  // Derived Global State for readability
+  // Derived Global State (for readability)
   const isLoading = status === "pending";
 
-  // Fetching cities from the server
+  // Fetching Cities from the Server
   useEffect(() => {
     async function fetchCitites() {
       try {

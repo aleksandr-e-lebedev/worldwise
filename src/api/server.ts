@@ -3,6 +3,7 @@ import { createServer, Response } from "miragejs";
 import type { User, UserAttributes, CityData } from "@/types";
 import {
   INVALID_EMAIL_OR_PASSWORD_MSG,
+  CITY_NOT_FOUND_MSG,
   BIG_DATA_CLOUD_BASE_URL,
 } from "@/config";
 import { user } from "@/data/user";
@@ -22,6 +23,14 @@ function makeFailedAuthResponse() {
     401,
     {},
     { status: "failed", message: INVALID_EMAIL_OR_PASSWORD_MSG }
+  );
+}
+
+function makeFailedGetCityResponse() {
+  return new Response(
+    404,
+    {},
+    { status: "failed", message: CITY_NOT_FOUND_MSG }
   );
 }
 
@@ -58,6 +67,16 @@ function makeServer() {
         const data = JSON.parse(request.requestBody) as Omit<CityData, "id">;
         const city = schema.db.cities.insert(data) as CityData;
         return { status: "success", data: { city } };
+      });
+
+      this.get("/api/cities/:id", (schema, request) => {
+        const id = request.params.id;
+        const city = schema.db.cities.find(id) as CityData | null;
+        if (city) {
+          return { status: "success", data: { city } };
+        } else {
+          return makeFailedGetCityResponse();
+        }
       });
 
       // API requests to an external domain

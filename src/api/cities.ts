@@ -2,6 +2,8 @@ import type {
   CityData,
   GetCitiesSuccessResponse,
   PostCitySuccessResponse,
+  GetCitySuccessResponse,
+  GetCityFailedResponse,
   BigDataCloudSuccessResponse,
 } from "@/types";
 import { REVERSE_GEOCODE_URL, DEFAULT_ERR_MSG } from "@/config";
@@ -43,5 +45,19 @@ export async function postCity(city: Omit<CityData, "id">): Promise<CityData> {
 
   if (!res.ok) throw new Error(DEFAULT_ERR_MSG);
   const { data } = (await res.json()) as PostCitySuccessResponse;
+  return data.city;
+}
+
+// Fetching City by its ID from the Server
+export async function getCity(id: string): Promise<CityData> {
+  await sleep();
+  const res = await fetch(`/api/cities/${id}`);
+
+  if (!res.ok) {
+    const { message } = (await res.json()) as GetCityFailedResponse;
+    throw new Error(message);
+  }
+
+  const { data } = (await res.json()) as GetCitySuccessResponse;
   return data.city;
 }

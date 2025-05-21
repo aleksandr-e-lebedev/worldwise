@@ -8,6 +8,7 @@ type RequestStatus = "idle" | "pending" | "success" | "failed";
 interface CitiesState {
   status: RequestStatus;
   cities: CityData[];
+  selectedCity: CityData | null;
   error: Error | null;
 }
 
@@ -15,6 +16,9 @@ type CitiesAction =
   | { type: "cities/fetching_started" }
   | { type: "cities/fetched"; payload: CityData[] }
   | { type: "cities/fetching_failed"; payload: Error }
+  | { type: "city/fetching_started" }
+  | { type: "city/fetched"; payload: CityData }
+  | { type: "city/fetching_failed"; payload: Error }
   | { type: "city/posting_started" }
   | { type: "city/posted" }
   | { type: "city/posting_failed"; payload: Error };
@@ -22,6 +26,7 @@ type CitiesAction =
 function citiesReducer(state: CitiesState, action: CitiesAction): CitiesState {
   switch (action.type) {
     case "cities/fetching_started":
+    case "city/fetching_started":
     case "city/posting_started": {
       return {
         ...state,
@@ -36,6 +41,13 @@ function citiesReducer(state: CitiesState, action: CitiesAction): CitiesState {
         cities: action.payload,
       };
     }
+    case "city/fetched": {
+      return {
+        ...state,
+        status: "success",
+        selectedCity: action.payload,
+      };
+    }
     case "city/posted": {
       return {
         ...state,
@@ -43,6 +55,7 @@ function citiesReducer(state: CitiesState, action: CitiesAction): CitiesState {
       };
     }
     case "cities/fetching_failed":
+    case "city/fetching_failed":
     case "city/posting_failed": {
       return {
         ...state,
@@ -59,6 +72,7 @@ function citiesReducer(state: CitiesState, action: CitiesAction): CitiesState {
 const initialState: CitiesState = {
   status: "idle",
   cities: [],
+  selectedCity: null,
   error: null,
 };
 
