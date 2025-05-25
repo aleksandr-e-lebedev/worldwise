@@ -4,6 +4,7 @@ import type {
   PostCitySuccessResponse,
   GetCitySuccessResponse,
   GetCityFailedResponse,
+  DeleteCityFailedResponse,
   BigDataCloudSuccessResponse,
 } from "@/types";
 import { REVERSE_GEOCODE_URL, DEFAULT_ERR_MSG } from "@/config";
@@ -60,4 +61,20 @@ export async function getCity(id: string): Promise<CityData> {
 
   const { data } = (await res.json()) as GetCitySuccessResponse;
   return data.city;
+}
+
+// Deleting City from the Server
+export async function deleteCity(id: string): Promise<null> {
+  await sleep();
+
+  const res = await fetch(`/api/cities/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!res.ok) {
+    const { message } = (await res.json()) as DeleteCityFailedResponse;
+    throw new Error(message);
+  }
+
+  return null;
 }

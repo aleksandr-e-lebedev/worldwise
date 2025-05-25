@@ -4,6 +4,7 @@ import type { User, UserAttributes, CityData } from "@/types";
 import {
   INVALID_EMAIL_OR_PASSWORD_MSG,
   CITY_NOT_FOUND_MSG,
+  CITY_DELETED_MSG,
   BIG_DATA_CLOUD_BASE_URL,
 } from "@/config";
 import { user } from "@/data/user";
@@ -27,6 +28,14 @@ function makeFailedAuthResponse() {
 }
 
 function makeFailedGetCityResponse() {
+  return new Response(
+    404,
+    {},
+    { status: "failed", message: CITY_NOT_FOUND_MSG }
+  );
+}
+
+function makeFailedDeleteCityResponse() {
   return new Response(
     404,
     {},
@@ -76,6 +85,18 @@ function makeServer() {
           return { status: "success", data: { city } };
         } else {
           return makeFailedGetCityResponse();
+        }
+      });
+
+      this.delete("/api/cities/:id", (schema, request) => {
+        const id = request.params.id;
+        const city = schema.db.cities.find(id) as CityData | null;
+
+        if (city) {
+          schema.db.cities.remove(id);
+          return { status: "success", message: CITY_DELETED_MSG };
+        } else {
+          return makeFailedDeleteCityResponse();
         }
       });
 

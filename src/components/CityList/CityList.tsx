@@ -6,7 +6,7 @@ import Message from "@/components/Message";
 
 import type { CityData } from "@/types";
 import { useCities, useCitiesDispatch } from "@/contexts/CitiesContext";
-import { getCities } from "@/api/cities";
+import { getCities, deleteCity } from "@/api/cities";
 import { DEFAULT_ERR_MSG, EMPTY_CITIES_MSG } from "@/config";
 
 import styles from "./CityList.module.css";
@@ -29,12 +29,50 @@ function CityItem({ city }: CityItemProps) {
 
   // Global State
   const { selectedCity } = useCities();
+  const dispatch = useCitiesDispatch();
 
   const cityIsSelectedCity = id === selectedCity?.id;
 
+  // Deleting City from the Server
   function handleDeleteButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
-    return;
+
+    async function fetchCitites() {
+      try {
+        dispatch({ type: "cities/fetching_started" });
+        const data = await getCities();
+        dispatch({ type: "cities/fetched", payload: data });
+      } catch (err) {
+        if (err instanceof Error) {
+          dispatch({ type: "cities/fetching_failed", payload: err });
+        } else {
+          dispatch({
+            type: "cities/fetching_failed",
+            payload: new Error(DEFAULT_ERR_MSG),
+          });
+        }
+      }
+    }
+
+    async function deleteCityById() {
+      try {
+        dispatch({ type: "city/deleting_started" });
+        await deleteCity(id);
+        dispatch({ type: "city/deleted", payload: id });
+        await fetchCitites(); // After deleting smthg from Remote State we need to fetch updated data again
+      } catch (err) {
+        if (err instanceof Error) {
+          dispatch({ type: "city/deleting_failed", payload: err });
+        } else {
+          dispatch({
+            type: "city/deleting_failed",
+            payload: new Error(DEFAULT_ERR_MSG),
+          });
+        }
+      }
+    }
+
+    void deleteCityById();
   }
 
   return (
@@ -101,7 +139,7 @@ export default function CityList() {
   }
 
   if (error) {
-    return <Message message={DEFAULT_ERR_MSG} />;
+    return <Message message={error.message || DEFAULT_ERR_MSG} />;
   }
 
   if (!cities.length) {

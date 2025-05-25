@@ -21,13 +21,17 @@ type CitiesAction =
   | { type: "city/fetching_failed"; payload: Error }
   | { type: "city/posting_started" }
   | { type: "city/posted" }
-  | { type: "city/posting_failed"; payload: Error };
+  | { type: "city/posting_failed"; payload: Error }
+  | { type: "city/deleting_started" }
+  | { type: "city/deleted"; payload: CityData["id"] }
+  | { type: "city/deleting_failed"; payload: Error };
 
 function citiesReducer(state: CitiesState, action: CitiesAction): CitiesState {
   switch (action.type) {
     case "cities/fetching_started":
     case "city/fetching_started":
-    case "city/posting_started": {
+    case "city/posting_started":
+    case "city/deleting_started": {
       return {
         ...state,
         status: "pending",
@@ -54,9 +58,18 @@ function citiesReducer(state: CitiesState, action: CitiesAction): CitiesState {
         status: "success",
       };
     }
+    case "city/deleted": {
+      return {
+        ...state,
+        status: "success",
+        selectedCity:
+          action.payload === state.selectedCity?.id ? null : state.selectedCity,
+      };
+    }
     case "cities/fetching_failed":
     case "city/fetching_failed":
-    case "city/posting_failed": {
+    case "city/posting_failed":
+    case "city/deleting_failed": {
       return {
         ...state,
         status: "failed",

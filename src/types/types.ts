@@ -42,6 +42,16 @@ export interface GetCityFailedResponse {
   message: string;
 }
 
+export interface DeleteCitySuccessResponse {
+  status: "success";
+  message: string;
+}
+
+export interface DeleteCityFailedResponse {
+  status: "failed";
+  message: string;
+}
+
 /* Authentication */
 
 export interface User {
