@@ -1,0 +1,34 @@
+.pricing {
+  min-height: calc(100vh - 5rem);
+
+  margin: 2.5rem;
+  padding: 2.5rem 5rem;
+
+  background-color: var(--color-dark--1);
+}
+
+.content {
+  width: clamp(80rem, 80%, 90rem);
+  margin: 6rem auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7rem;
+}
+
+.title {
+  margin-bottom: 3rem;
+
+  font-size: 4rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-bottom: 2rem;
+  font-size: 1.6rem;
+}
+
+.image {
+  width: 100%;
+}

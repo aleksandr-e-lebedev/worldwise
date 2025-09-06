@@ -1,0 +1,38 @@
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list {
+  list-style: none;
+
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+
+.navLink:link,
+.navLink:visited {
+  font-size: 1.5rem;
+  font-weight: 600;
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  color: var(--color-light--2);
+}
+
+/* CSS Modules feature */
+.nav a:global(.active) {
+  color: var(--color-brand--2);
+}
+
+.navLink.ctaLink:link,
+.navLink.ctaLink:visited {
+  padding: 0.8rem 2rem;
+  border-radius: 7px;
+
+  color: var(--color-dark--0);
+  background-color: var(--color-brand--2);
+}

@@ -1,0 +1,54 @@
+.sidebar {
+  height: calc(100vh - 4.8rem);
+  padding: 3rem 5rem 3.5rem 5rem;
+
+  display: flex;
+  flex-basis: 56rem;
+  flex-direction: column;
+  align-items: center;
+
+  background-color: var(--color-dark--1);
+}
+
+.nav {
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+}
+
+.list {
+  list-style: none;
+  border-radius: 7px;
+
+  display: flex;
+  background-color: var(--color-dark--2);
+}
+
+.navLink:link,
+.navLink:visited {
+  display: block;
+
+  padding: 0.5rem 2rem;
+  border-radius: 5px;
+
+  font-size: 1.2rem;
+  font-weight: 700;
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  color: inherit;
+}
+
+/* CSS Modules feature */
+.navLink:global(.active) {
+  background-color: var(--color-dark--0);
+}
+
+.footer {
+  margin-top: auto;
+}
+
+.copyright {
+  font-size: 1.2rem;
+  color: var(--color-light--1);
+}

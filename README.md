@@ -1,54 +1,42 @@
-# React + TypeScript + Vite
+# WorldWise
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Версия 1.0.0
 
-Currently, two official plugins are available:
+## Описание
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Данный проект реализован в рамках учебного курса [The Ultimate React Course 2025: React, Next.js, Redux & More](https://www.udemy.com/course/the-ultimate-react-course/) на платформе [Udemy](https://www.udemy.com/) с целью расширения и углубления знаний при работе с [React](https://react.dev/) для создания современных веб-приложений.
 
-## Expanding the ESLint configuration
+WorldWise - это одностраничное приложение (SPA), в котором пользователи могут регистрировать все города, в которых они когда-либо побывали.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Используемые технологии
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+HTML, CSS (CSS Modules), JavaScript (ES6+), TypeScript, React, React Router, Git, Vite
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Используемые API
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Приложение выполняет запросы к [BigData Cloud API (FREE Client Side Reverse Geocoding to City API)](https://www.bigdatacloud.com/free-api/free-reverse-geocode-to-city-api).
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+## Функциональные возможности
+
+1. Навигация по страницам приложения.
+2. Авторизация пользователя.
+3. Отображение списка всех городов, в которых когда-либо побывал пользователь, а также списка всех стран, которые автоматически добавляются из этих городов.
+4. Отображение информации о выбранном городе из списка городов.
+5. Отображение всех посещенных городов на карте.
+6. Добавление нового города в список посещенных городов с использованием карты.
+7. Использование данных о местоположении пользователя для добавления нового города в список посещенных городов.
+8. Удаление города из списка посещенных городов.
+
+## Как развернуть проект
+
+1. Клонируйте репозиторий:
+
+   `git clone https://github.com/aleksandr-e-lebedev/worldwise.git`
+
+2. Для установки необходимых пакетов выполните:
+
+   `npm install`
+
+3. Запуск:
+   - открыть проект в режиме development: `npm run dev`;
+   - собрать проект для production: `npm run build`.
